@@ -28,7 +28,7 @@ The focus is on reproducibility, CRAN compliance, and long-term maintainability.
 
 #### Environment variable: `TEST_PROTTI`
 * Tests that should _not_ run on CRAN must check:
-`Sys.getenv("TEST_PROTTI") == "true"`
+  * `Sys.getenv("TEST_PROTTI") == "true"`
 * These tests:
   * **Run** in GitHub Actions
   * **Run** locally when the variable is set
@@ -40,9 +40,9 @@ The focus is on reproducibility, CRAN compliance, and long-term maintainability.
 * Write roxygen doucumentation and update `README.Rmd` and vignettes if necessary.
 * After making changes, always update documentation:
 * Run roxygen to generate documentation:
-`devtools::document()`
+  * `devtools::document()`
 * If you modified `README.Rmd`, rebuild the README:
-`devtools::build_readme()`
+  * `devtools::build_readme()`
 
 ## 5. Dependencies
 * CRAN strongly discourages packages with many dependencies.
@@ -70,7 +70,8 @@ if (!requireNamespace("PackageName", quietly = TRUE)) {
   }
 ```
 This allows users to install optional dependencies via:
-`devtools::install_github("jpquast/protti", dependencies = TRUE)`
+
+```devtools::install_github("jpquast/protti", dependencies = TRUE)```
 
 ## 6. GitHub Actions & CI
 * We use several GitHub Actions workflows to ensure quality:
@@ -89,7 +90,8 @@ These workflows are mostly generated using `usethis`, with some **project-specif
 
 #### Environment variable: `BUILD_VIGNETTE`
 * Vignettes are only built when:
-`Sys.getenv("BUILD_VIGNETTE") == "true"`
+  * `Sys.getenv("BUILD_VIGNETTE") == "true"`
+
 This keeps CRAN submissions within size limits while still allowing full documentation builds locally and in CI.
 
 ## 8. Pre-release Checklist
