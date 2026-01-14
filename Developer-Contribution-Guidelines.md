@@ -24,10 +24,11 @@ These guidelines prioritise CRAN compliance and long-term stability over rapid f
 
 ### CRAN-specific testing behaviour
 * Many functions access external databases or APIs.
-* These tests **must not run on CRAN**, because:
+* These tests and other long running tests **must not run on CRAN**, because:
   * External services may be temporarily unavailable
   * APIs may change
   * Full test execution exceeds CRAN time limits (~45 min)
+* We still want to **keep track of problems in all functions** therefore we run these tests locally and in GitHub Actions.
 
 #### Environment variable: `TEST_PROTTI`
 * Tests that should _not_ run on CRAN must check:
@@ -40,6 +41,7 @@ These guidelines prioritise CRAN compliance and long-term stability over rapid f
 ## 4. Documentation
 * Document new features clearly. 
 * Mention any user facing changes in `NEWS`.
+  * If there are any major changes to internal behaviours or functions that is relevant for other developers you may briefly mention them.
 * Write roxygen documentation and update `README.Rmd` and vignettes if necessary.
 * After making changes, always update documentation:
 * Run roxygen to generate documentation:
