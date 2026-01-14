@@ -11,14 +11,20 @@ These guidelines prioritise CRAN compliance and long-term stability over rapid f
   3. All **GitHub Actions workflows need to pass** (exceptions can be made for tests that fail due to external factors).
   4. At least **one reviewer** should review the PR before merging.
 
-## 2. Code Style
+## 2. Backward compatibility
+* Avoid breaking changes to exported functions whenever possible
+* If unavoidable:
+  * Document clearly in `NEWS`
+  * Consider deprecation warnings before removal
+
+## 3. Code Style
 * Each file contains **one function**.
 * All code should be written using the **tidyverse style**.
 * All code must follow **tidyverse styling** using:
   * `styler::tidyverse_style()`
 * A GitHub Actions workflow automatically applies this style. Still, try to format code locally before committing.
 
-## 3. Testing
+## 4. Testing
 * **Unit tests are required** for all new functions.
 * Run tests locally before opening a PR.
 
@@ -38,7 +44,7 @@ These guidelines prioritise CRAN compliance and long-term stability over rapid f
   * **Run** locally when the variable is set
   * **Are skipped** on CRAN
 
-## 4. Documentation
+## 5. Documentation
 * Document new features clearly. 
 * Mention any user facing changes in `NEWS`.
   * If there are any major changes to internal behaviours or functions that is relevant for other developers you may briefly mention them.
@@ -49,7 +55,7 @@ These guidelines prioritise CRAN compliance and long-term stability over rapid f
 * If you modified `README.Rmd`, rebuild the README:
   * `devtools::build_readme()`
 
-## 5. Dependencies
+## 6. Dependencies
 * CRAN strongly discourages packages with many dependencies.
 
 ### General rules
@@ -78,7 +84,7 @@ This allows users to install optional dependencies via:
 
 ```devtools::install_github("jpquast/protti", dependencies = TRUE)```
 
-## 6. GitHub Actions & CI
+## 7. GitHub Actions & CI
 * We use several GitHub Actions workflows to ensure quality:
   * Unit testing (Codecov)
   * Code styling
@@ -89,7 +95,7 @@ These workflows are mostly generated using `usethis`, with some **project-specif
   * New versions release
   * GitHub Actions deprecate features
 
-## 7. Vignettes & Package Size
+## 8. Vignettes & Package Size
 * CRAN enforces strict package size limits.
 * Because this package includes many vignettes, we use conditional builds.
 
@@ -99,7 +105,7 @@ These workflows are mostly generated using `usethis`, with some **project-specif
 
 This keeps CRAN submissions within size limits while still allowing full documentation builds locally and in CI.
 
-## 8. Pre-release Checklist
+## 9. Pre-release Checklist
 * Check `NEWS`:
   * Are all updates documented?
   * Is the version number correct?
