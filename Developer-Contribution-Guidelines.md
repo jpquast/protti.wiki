@@ -8,11 +8,12 @@ These guidelines prioritise CRAN compliance and long-term stability over rapid f
 * Once development is complete:
   1. Run `devtools::check()` locally with `TEST_PROTTI` and `BUILD_VIGNETTE` environment variables set.
   2. Open a **Pull Request (PR)** into the `Developer` branch.
-  3. All GitHub Actions workflows need to pass (exceptions can be made for tests that fail due to external factors).
-  4. At least one reviewer should review the PR before merging.
+  3. All **GitHub Actions workflows need to pass** (exceptions can be made for tests that fail due to external factors).
+  4. At least **one reviewer** should review the PR before merging.
 
 ## 2. Code Style
-* All code should be written using the tidyverse style.
+* Each file contains **one function**.
+* All code should be written using the **tidyverse style**.
 * All code must follow **tidyverse styling** using:
   * `styler::tidyverse_style()`
 * A GitHub Actions workflow automatically applies this style. Still, try to format code locally before committing.
