@@ -6,7 +6,8 @@ The focus is on reproducibility, CRAN compliance, and long-term maintainability.
 * Each change (bug fix, new feature, refactor, etc.) should be developed in a **dedicated branch**.
 * Once development is complete:
   1. Open a **Pull Request (PR)** into the `Developer` branch.
-  2. At least one reviewer should review the PR before merging.
+  2. All test workflows need to pass (exceptions can be made for tests that fail due external factors).
+  3. At least one reviewer should review the PR before merging.
 
 ## 2. Code Style
 * All code should be written using the tidyverse style.
@@ -34,6 +35,9 @@ The focus is on reproducibility, CRAN compliance, and long-term maintainability.
   * **Are skipped** on CRAN
 
 ## 4. Documentation
+* Document new features clearly. 
+* Mention any user facing changes in `NEWS`.
+* Write roxygen doucumentation and update `README.Rmd` and vignettes if necessary.
 * After making changes, always update documentation:
 * Run roxygen to generate documentation:
 `devtools::document()`
@@ -73,7 +77,7 @@ This allows users to install optional dependencies via:
   * Unit testing (Codecov)
   * Code styling
   * R CMD check
-  * Documentation site generation (pkgdown – main branch only)
+  * Documentation site generation (pkgdown – `main` branch only)
 These workflows are mostly generated using `usethis`, with some **project-specific environment variables**.
 * Keep workflows up to date when:
   * New versions release
@@ -81,9 +85,10 @@ These workflows are mostly generated using `usethis`, with some **project-specif
 
 ## 7. Vignettes & Package Size
 * CRAN enforces strict package size limits.
-Because this package includes many vignettes, we use conditional builds.
-Environment variable: BUILD_VIGNETTE
-Vignettes are only built when:
+* Because this package includes many vignettes, we use conditional builds.
+
+#### Environment variable: `BUILD_VIGNETTE`
+* Vignettes are only built when:
 `Sys.getenv("BUILD_VIGNETTE") == "true"`
 This keeps CRAN submissions within size limits while still allowing full documentation builds locally and in CI.
 
@@ -98,6 +103,7 @@ This keeps CRAN submissions within size limits while still allowing full documen
 * Run `devtools::check()` to test package locally.
 * Run `devtools::check_mac_release()` to test package remotely on Mac.
 * Run `devtools::check_win_release()` to test package remotely on CRAN servers.
+  * You may need to fix some links that don't work externally.
 * Update `cran-comments.md`
 * Commit any leftover changes.
 * Restart R session or set above environment variables to `"false"`.
