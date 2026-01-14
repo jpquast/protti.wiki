@@ -1,13 +1,15 @@
 # Developer Guidelines (Internal)
+
 This page documents **how development of this package works and why certain decisions were made**. It is intended for **developers and maintainers**, not for end users.
-The focus is on reproducibility, CRAN compliance, and long-term maintainability.
+These guidelines prioritise CRAN compliance and long-term stability over rapid feature iteration.
 
 ## 1. Branching & Pull Requests
 * Each change (bug fix, new feature, refactor, etc.) should be developed in a **dedicated branch**.
 * Once development is complete:
-  1. Open a **Pull Request (PR)** into the `Developer` branch.
-  2. All test workflows need to pass (exceptions can be made for tests that fail due external factors).
-  3. At least one reviewer should review the PR before merging.
+  1. Run `devtools::check()` locally with `TEST_PROTTI` and `BUILD_VIGNETTE` environment variables set.
+  2. Open a **Pull Request (PR)** into the `Developer` branch.
+  3. All GitHub Actions workflows need to pass (exceptions can be made for tests that fail due to external factors).
+  4. At least one reviewer should review the PR before merging.
 
 ## 2. Code Style
 * All code should be written using the tidyverse style.
@@ -37,7 +39,7 @@ The focus is on reproducibility, CRAN compliance, and long-term maintainability.
 ## 4. Documentation
 * Document new features clearly. 
 * Mention any user facing changes in `NEWS`.
-* Write roxygen doucumentation and update `README.Rmd` and vignettes if necessary.
+* Write roxygen documentation and update `README.Rmd` and vignettes if necessary.
 * After making changes, always update documentation:
 * Run roxygen to generate documentation:
   * `devtools::document()`
@@ -101,7 +103,7 @@ This keeps CRAN submissions within size limits while still allowing full documen
 * Check `DESCRIPTION`:
   * Is the version number correct?
 * Run `devtools::document()` and `devtools::build_readme()`
-* Run `Sys.setenv("TEST_PROTTI" = "true")` and `Sys.getenv("BUILD_VIGNETTE") == "true"`
+* Run `Sys.setenv(TEST_PROTTI = "true", BUILD_VIGNETTE = "true")`
 * Run `devtools::check()` to test package locally.
 * Run `devtools::check_mac_release()` to test package remotely on Mac.
 * Run `devtools::check_win_release()` to test package remotely on CRAN servers.
@@ -114,4 +116,4 @@ This keeps CRAN submissions within size limits while still allowing full documen
 
 #### After CRAN acceptance:
 * Merge `Developer` → `main`
-* Create a GitHub release for the new version
+* Create a **GitHub release** for the new version
