@@ -19,10 +19,14 @@ These guidelines prioritise CRAN compliance and long-term stability over rapid f
 
 ## 3. Code Style
 * Each file contains **one function**.
+* **Prefer existing naming patterns** over introducing new ones.
+* Avoid adding synonyms for existing functionality.
+* Arguments should be **named consistently across related functions**.
+* Functions that access the internet should fail gracefully (no error) with an informative message if resources are not available.
 * All code should be written using the **tidyverse style**.
 * All code must follow **tidyverse styling** using:
   * `styler::tidyverse_style()`
-* A GitHub Actions workflow automatically applies this style. Still, try to format code locally before committing.
+  * A GitHub Actions workflow automatically applies this style. Still, try to format code locally before committing.
 
 ## 4. Testing
 * **Unit tests are required** for all new functions.
@@ -90,10 +94,16 @@ This allows users to install optional dependencies via:
   * Code styling
   * R CMD check
   * Documentation site generation (pkgdown – `main` branch only)
-These workflows are mostly generated using `usethis`, with some **project-specific environment variables**.
+* These workflows are mostly generated using `usethis`, with some **project-specific environment variables**.
 * Keep workflows up to date when:
   * New versions release
   * GitHub Actions deprecate features
+
+### R CMD check
+* Tests on **Windows**, **Mac** and **Linux**
+* Tests `release`, `oldrel` and `devel`.
+* The `devel` test may fail due to dependencies temporarily not being available. If verifiable this is okay and can be ignored if all other tests pass.
+  * The failed test should be rerun periodically and monitored.
 
 ## 8. Vignettes & Package Size
 * CRAN enforces strict package size limits.
